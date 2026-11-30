@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.5;
+  }
+}
+
+@layer utilities {
+  .animate-delay-100 { animation-delay: 0.1s; opacity: 0; }
+  .animate-delay-200 { animation-delay: 0.2s; opacity: 0; }
+  .animate-delay-300 { animation-delay: 0.3s; opacity: 0; }
+  .animate-delay-400 { animation-delay: 0.4s; opacity: 0; }
+  .animate-delay-500 { animation-delay: 0.5s; opacity: 0; }
+}
+
+/* Editable section styles */
+.editable-body {
+  outline: none;
+  border-radius: 6px;
+  transition: background 0.15s, box-shadow 0.15s;
+  padding: 4px 6px;
+  margin: -4px -6px;
+  cursor: text;
+}
+.editable-body:hover {
+  background: rgba(16, 185, 129, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.15);
+}
+.editable-body:focus {
+  background: rgba(16, 185, 129, 0.06);
+  box-shadow: inset 0 0 0 1.5px rgba(16, 185, 129, 0.4);
+}
+.editable-body:focus:hover {
+  background: rgba(16, 185, 129, 0.06);
+}
+
+/* Custom scrollbar for the preview pane */
+.preview-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.preview-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.preview-scroll::-webkit-scrollbar-thumb {
+  background: rgba(15, 31, 58, 0.15);
+  border-radius: 4px;
+}
+.preview-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 31, 58, 0.3);
+}
+
+/* Print styles — hide everything except the proposal document */
+@media print {
+  /* Neutralize the app shell layout */
+  html, body {
+    background: #fff !important;
+    overflow: visible !important;
+  }
+  .min-h-screen {
+    min-height: 0 !important;
+    display: block !important;
+  }
+
+  /* Hide everything, then reveal only the proposal */
+  body * {
+    visibility: hidden;
+  }
+  #proposal-print, #proposal-print * {
+    visibility: visible;
+  }
+  #proposal-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+  #proposal-print .editable-body {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Hard-hide chrome: nav bars, forms, buttons, modals, banners, badges */
+  .no-print,
+  header,
+  nav,
+  .editable-body[contenteditable='true']::after {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Remove scroll caps and container chrome around the document */
+  .preview-scroll {
+    overflow: visible !important;
+    max-height: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+
+  /* Kill animations/transitions during print */
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  @page {
+    margin: 0.5in;
+  }
+}

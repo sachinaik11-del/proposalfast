@@ -1,0 +1,5 @@
+project_id = ""
+
+[functions.generate-proposal]
+verify_jwt = false
+entrypoint = "./functions/generate-proposal/index.ts"
